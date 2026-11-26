@@ -12,6 +12,10 @@ html {
     scroll-behavior: smooth;
 }
 
+section[id] {
+    scroll-margin-top: 90px;
+}
+
 body {
     margin: 0;
     font-family: var(--police-principale);
@@ -31,6 +35,9 @@ img {
 
 /* --- HEADER & MENU --- */
 .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     min-height: 80px;
     display: flex;
     justify-content: space-between;
@@ -206,7 +213,6 @@ img {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Le 5ème tableau prend toute la largeur */
 .art-item.wide {
     grid-column: 1/-1;
 }
@@ -252,7 +258,6 @@ img {
     font-weight: 300;
 }
 
-/* Effet actif sur ordinateur (hover) et sur mobile (active / .active via JS) */
 .art-item:hover img,
 .art-item:active img,
 .art-item.active img {
@@ -394,6 +399,10 @@ footer {
 
 /* --- RESPONSIVE MOBILE --- */
 @media (max-width: 750px) {
+    section[id] {
+        scroll-margin-top: 115px;
+    }
+
     .header {
         flex-direction: column;
         align-items: flex-start;
